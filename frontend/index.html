@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitorização do Charco - IoT</title>
+    <link rel="stylesheet" href="/frontend/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>🐸 Monitorização do Ecossistema do Charco</h1>
+        <nav>
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="sensores">Diagnóstico Sensores</button>
+            <button class="tab-btn" data-tab="alertas">Alertas</button>
+            <button class="tab-btn" data-tab="sobre">Sobre</button>
+        </nav>
+        <div id="status-bar">
+            <span id="status-indicator" class="dot"></span>
+            <span id="status-text">A aguardar dados...</span>
+            <span id="data-count"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="tab-content active">
+            <section class="cards" id="cards-container"></section>
+            <section class="alerts-bar" id="alerts-bar" style="display:none">
+                <div class="alert-banner" id="alert-banner"></div>
+            </section>
+            <section class="charts">
+                <div class="chart-container">
+                    <h2>Temperatura do Ar e Água</h2>
+                    <canvas id="chartTemps"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Humidade do Ar e Nível da Água</h2>
+                    <canvas id="chartHumWater"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Qualidade do Ar e Poeira</h2>
+                    <canvas id="chartGasDust"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Luminosidade e UV</h2>
+                    <canvas id="chartLightUV"></canvas>
+                </div>
+            </section>
+        </section>
+
+        <!-- SENSORES -->
+        <section id="tab-sensores" class="tab-content">
+            <h2>Diagnóstico dos Sensores</h2>
+            <p class="subtitle">Estado de cada sensor do charco. Detecta automaticamente sensores não ligados ou avariados.</p>
+            <div id="sensor-diagnostics"></div>
+        </section>
+
+        <!-- ALERTAS -->
+        <section id="tab-alertas" class="tab-content">
+            <h2>Histórico de Alertas</h2>
+            <p class="subtitle">Registo de eventos anómalos no ecossistema do charco.</p>
+            <div id="alert-log">
+                <p class="empty-state">Nenhum alerta registado ainda.</p>
+            </div>
+            <h2 style="margin-top:2rem">Limiares de Alerta</h2>
+            <div id="alert-thresholds"></div>
+        </section>
+
+        <!-- SOBRE -->
+        <section id="tab-sobre" class="tab-content">
+            <h2>Sobre o Sistema</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🌍 O Projeto</h3>
+                    <p>Monitorização ambiental de um ecossistema de charco com sensores Arduino. Mede qualidade da água, ar e ambiente envolvente.</p>
+                    <pre>Arduino → Serial USB → Python → SQLite → Flask → Website</pre>
+                </div>
+                <div class="about-card">
+                    <h3>🌡️ Sensores no Charco</h3>
+                    <ul id="sensor-list"></ul>
+                </div>
+                <div class="about-card">
+                    <h3>⚙️ Como usar</h3>
+                    <ol>
+                        <li>Ligar Arduino por USB</li>
+                        <li><code>python run.py COM8</code></li>
+                        <li>Abrir http://127.0.0.1:5000</li>
+                    </ol>
+                </div>
+                <div class="about-card">
+                    <h3>🔌 API REST</h3>
+                    <ul>
+                        <li><code>GET /api/latest</code> — última leitura</li>
+                        <li><code>GET /api/history?limit=N</code> — histórico</li>
+                        <li><code>GET /api/health</code> — estado dos sensores</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🐸 Monitorização do Ecossistema do Charco — Arduino + Keyestudio KS0190 + KS0349</p>
+        <p id="last-update">Última atualização: --</p>
+    </footer>
+
+    <script src="/frontend/app.js"></script>
+</body>
+</html>
